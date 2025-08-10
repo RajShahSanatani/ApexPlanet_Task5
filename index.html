@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Raj's Fresh Grocery</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-row">
+      <div class="brand">
+        <h1>Raj's Fresh Grocery</h1>
+        <p class="tag">Farm-fresh • Organic • Delivered</p>
+      </div>
+
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="Search veggies, fruits, herbs..." oninput="applyFilters()" />
+      </div>
+
+      <div class="cart-button" id="cartBtn" title="Open cart">
+        🧺 <span id="cartCount" class="cart-count">0</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <h2>Fresh from the farm, delivered to your kitchen</h2>
+          <p>Organic vegetables, seasonal fruits, herbs & pantry staples selected daily.</p>
+          <a href="#products" class="btn btn-primary">Shop Fresh Picks</a>
+        </div>
+        <div class="hero-illustration" aria-hidden="true">
+          <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=60" alt="Fresh produce">
+        </div>
+      </div>
+    </section>
+
+    <section class="filters-section container">
+      <div class="filters-row">
+        <div class="filter-item">
+          <label>Category</label>
+          <select id="categorySelect" onchange="applyFilters()">
+            <option value="all">All</option>
+            <option value="vegetables">Vegetables</option>
+            <option value="fruits">Fruits</option>
+            <option value="herbs">Herbs</option>
+            <option value="dairy">Dairy</option>
+            <option value="pantry">Pantry</option>
+          </select>
+        </div>
+
+        <div class="filter-item">
+          <label>Max Price (₹)</label>
+          <div class="range-wrap">
+            <input id="priceRange" type="range" min="20" max="500" value="500" oninput="updatePriceAndFilter()" />
+            <output id="priceValue">500</output>
+          </div>
+        </div>
+
+        <div class="filter-item">
+          <label>Sort</label>
+          <select id="sortSelect" onchange="applyFilters()">
+            <option value="default">Recommended</option>
+            <option value="price-asc">Price: Low → High</option>
+            <option value="price-desc">Price: High → Low</option>
+            <option value="name-asc">Name A → Z</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section id="products" class="products-section container">
+      <h3 class="section-title">Fresh Picks</h3>
+      <div id="productGrid" class="product-grid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <aside id="cartPanel" class="cart-panel" aria-hidden="true">
+    <div class="cart-header">
+      <h4>Your Cart</h4>
+      <button id="closeCart" aria-label="Close cart">✕</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-total">Total: <strong id="cartTotal">₹0</strong></div>
+      <div class="cart-actions">
+        <button id="clearCart" class="btn btn-outline">Clear</button>
+        <button id="checkout" class="btn btn-primary">Checkout</button>
+      </div>
+    </div>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2025 Raj Shah • Fresh Grocery Mart </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
